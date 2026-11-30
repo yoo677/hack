@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ColorTap · 헷갈리는 두 색, 톡 찍으면 구분돼요</title>
+<meta name="description" content="색각이상이 있는 사람을 위한 Windows 화면 색 보정 앱. 헷갈리는 두 곳을 찍으면 그 두 곳만 구분되게 보정합니다.">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--blue:#00a9e7;--blue2:#0086cc;--sky:#e8f6fd;--sky2:#f4fbfe;--lime:#b2e85f;--ink:#111418;--ink2:#2b3038;--gray:#69717c;--gray2:#a3aab3;--line:#e8ecf0;--soft:#f5f7f9;--ease:cubic-bezier(.32,.72,0,1);--col:min(1120px,100% - 80px);--nav-h:72px;--font:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',system-ui,sans-serif;--A:#86a35b;--B:#c08a62;--Bc:#6f8fc8}
+@media(max-width:720px){:root{--col:calc(100% - 40px);--nav-h:60px}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.6;letter-spacing:-.01em;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.col{width:var(--col);margin:0 auto}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+.h2{font-size:clamp(32px,4.4vw,54px);font-weight:700;line-height:1.22;letter-spacing:-.035em;margin:0}
+.lead{font-size:clamp(17px,1.5vw,20px);line-height:1.65;color:var(--gray);margin:0}
+.eyebrow{font-size:15px;font-weight:600;color:var(--blue2);margin:0 0 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 24px;border-radius:99px;font-size:17px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;transition:background-color .16s,transform .2s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn-dark{background:var(--ink);color:#fff}.btn-dark:hover{background:#2c2f35}
+.btn-sm{height:42px;padding:0 18px;font-size:15px}
+.mark{width:32px;height:32px;border-radius:10px;background:var(--ink);display:grid;place-items:center;flex:none;position:relative}
+.mark::before,.mark::after{content:'';position:absolute;width:13px;height:13px;border-radius:50%;top:9.5px}
+.mark::before{left:7px;background:var(--A)}.mark::after{left:12px;background:var(--Bc);mix-blend-mode:screen}
+.logo{display:flex;align-items:center;gap:9px;font-size:20px;font-weight:700;letter-spacing:-.035em}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-h);background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(14.6px);backdrop-filter:blur(14.6px)}
+@media(hover:none){.nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,.95)}}
+.nav-in{width:var(--col);height:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.nav-links{display:flex;align-items:center;gap:26px}
+.nav-link{font-weight:500;transition:opacity .12s}.nav-link:hover{opacity:.6}
+@media(max-width:720px){.nav-link{display:none}}
+
+/* 글자 등장 */
+.rv .w{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(.28em);transition:opacity .7s,filter .8s,transform .9s var(--ease);transition-delay:calc(var(--i)*55ms)}
+.rv.in .w{opacity:1;filter:blur(0);transform:none}
+.fade{opacity:0;transform:translateY(18px);transition:opacity .8s,transform 1s var(--ease);transition-delay:var(--d,0ms)}
+.fade.in{opacity:1;transform:none}
+
+/* 장면 */
+.scene{position:relative}
+.scene-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}
+.story{height:700vh}
+.story .scene-pin{background:linear-gradient(180deg,#fff 0%,#fff 50%,#f1f3f6 85%,#fff 100%)}
+.glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(42% 52% at 12% 4%,rgba(158,219,248,.5),transparent 70%),radial-gradient(34% 44% at 92% 2%,rgba(198,235,250,.6),transparent 70%),radial-gradient(28% 34% at 54% 20%,rgba(214,244,188,.32),transparent 70%);transition:opacity 1.2s}
+.story.on-1 .glow{opacity:.35}
+.hero{position:absolute;left:0;right:0;top:50%;padding:calc(var(--nav-h)/2) 24px 0;text-align:center;z-index:3;opacity:calc(1 - var(--t,0));transform:translateY(calc(-50% - var(--t,0)*56px));filter:blur(calc(var(--t,0)*12px))}
+.hero h1{font-size:clamp(44px,6.4vw,92px);font-weight:700;line-height:1.14;letter-spacing:-.045em;margin:0}
+.hero .lead{margin-top:26px}
+.story.on-1 .hero{visibility:hidden}
+
+/* 장면 제목 */
+.cap{position:absolute;left:24px;right:24px;top:calc(var(--nav-h) + 4vh);z-index:3;text-align:center;font-size:clamp(24px,2.7vw,40px);font-weight:700;line-height:1.25;letter-spacing:-.035em}
+.cap p{margin:0;position:absolute;left:0;right:0;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .7s var(--ease)}
+.story.on-1:not(.on-2) .c1,.story.on-2:not(.on-3) .c2{opacity:1;transform:none}
+.cap small{display:block;margin-top:8px;font-size:clamp(15px,1.2vw,18px);font-weight:500;color:var(--gray);letter-spacing:-.01em}
+
+/* 화면 목업 */
+.stage{position:absolute;left:50%;top:calc(var(--nav-h) + 4vh + 110px);bottom:4vh;width:min(1000px,88vw);translate:-50% 0;z-index:1;transform:translateY(calc((1 - var(--in,0))*70vh));transition:none}
+.story.on-3 .stage{left:calc(50% + min(250px,17vw));width:min(640px,52vw)}
+.stage{transition:left .9s var(--ease),width .9s var(--ease)}
+.mon{position:absolute;left:50%;top:50%;width:1000px;height:640px;transform:translate(-50%,-50%) scale(var(--fit,1))}
+.bez{position:absolute;inset:0 0 34px;border-radius:22px;background:#0b0b0d;box-shadow:0 0 0 1.5px #c3c8cf,0 30px 70px rgba(30,48,80,.18)}
+.scr{position:absolute;left:14px;top:14px;right:14px;bottom:14px;border-radius:9px;overflow:hidden;background:#dfe8ee}
+.neck{position:absolute;left:50%;bottom:0;width:180px;height:36px;margin-left:-90px;background:linear-gradient(#c9ced5,#aeb4bc);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);border-radius:0 0 6px 6px}
+.task{position:absolute;left:0;right:0;bottom:0;height:34px;background:rgba(236,240,244,.92);display:flex;align-items:center;justify-content:center;gap:10px}
+.task i{width:20px;height:20px;border-radius:5px;background:#c8d0d8}.task i:first-child{background:#2f6fd6}.task i.ct{background:var(--ink)}
+.win{position:absolute;left:60px;top:34px;right:60px;bottom:64px;background:#fff;border-radius:10px;box-shadow:0 10px 40px rgba(17,20,24,.16);overflow:hidden}
+.wbar{height:34px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid #eceff2;font-size:12.5px;color:var(--gray)}
+.wbar b{color:var(--ink);font-weight:650}
+.wbar em{margin-left:auto;display:flex;gap:14px;font-style:normal;color:var(--gray2)}
+.mapwrap{position:absolute;left:0;right:220px;top:34px;bottom:0;background:#e3edf2}
+.mapwrap svg{width:100%;height:100%;display:block}
+.legend{position:absolute;right:0;top:34px;bottom:0;width:220px;border-left:1px solid #eceff2;padding:22px 20px;font-size:13px}
+.legend h4{margin:0 0 14px;font-size:14.5px;letter-spacing:-.02em}
+.legend p{display:flex;align-items:center;gap:10px;margin:0 0 11px;color:var(--ink2)}
+.legend p i{width:18px;height:14px;border-radius:3px;flex:none}
+.sim{filter:url(#deutan);transition:filter .6s}
+.view .sim-on{}
+/* 시뮬레이션: --s(0~1)만큼 녹색약 시점 */
+.views{position:absolute;inset:0}
+.views .v2{opacity:var(--s,0)}
+.vlabel{position:absolute;left:50%;top:-44px;translate:-50% 0;display:flex;gap:6px;background:#fff;border-radius:99px;padding:4px;box-shadow:0 0 0 1px rgba(17,20,24,.06),0 8px 20px rgba(17,20,24,.08);font-size:13px;font-weight:600;white-space:nowrap;z-index:4;opacity:var(--s,0)}
+.vlabel span{padding:5px 12px;border-radius:99px;color:var(--gray)}
+.vlabel .on{background:var(--ink);color:#fff}
+
+/* 보정 표시 */
+.regB{transition:fill .6s}
+.story.on-6 .regB{fill:var(--Bc)}
+.mk{opacity:0;transition:opacity .3s,transform .5s var(--ease);transform-box:fill-box;transform-origin:center;transform:scale(.4)}
+.story.on-4 .mkA,.story.on-5 .mkB{opacity:1;transform:none}
+.q{opacity:0;transition:opacity .4s}
+.story.on-1:not(.on-4) .q{opacity:1}
+.freeze{position:absolute;inset:0;box-shadow:inset 0 0 0 3px var(--blue);opacity:0;transition:opacity .4s;pointer-events:none;z-index:5}
+.story.on-4 .freeze{opacity:1}
+.story.on-7 .freeze{opacity:0}
+.loupe{position:absolute;width:120px;height:120px;border-radius:50%;left:190px;top:150px;border:3px solid #fff;box-shadow:0 10px 30px rgba(17,20,24,.3);overflow:hidden;opacity:0;transition:opacity .4s,left .7s var(--ease),top .7s var(--ease);z-index:6;background:#e3edf2}
+.loupe svg{position:absolute;width:1080px;height:968px;left:-540px;top:-440px;transition:left .7s var(--ease),top .7s var(--ease)}
+.story.on-4:not(.on-6) .loupe{opacity:1}
+.story.on-5 .loupe{left:420px;top:250px}
+.story.on-5 .loupe svg{left:-820px;top:-760px}
+.loupe::after{content:'';position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border:2px solid var(--ink);border-radius:50%}
+.panel{position:absolute;right:240px;bottom:28px;width:300px;background:#fff;border-radius:20px;padding:16px;z-index:7;box-shadow:0 1px 2px rgba(17,20,24,.05),0 18px 44px rgba(17,20,24,.13),0 50px 90px rgba(36,64,112,.14);opacity:0;transform:translateY(16px);transition:opacity .45s,transform .6s var(--ease)}
+.story.on-6 .panel{opacity:1;transform:none}
+.panel b{display:block;font-size:14px;margin-bottom:10px}
+.seg{display:flex;background:#f1f3f5;border-radius:10px;padding:3px;font-size:12.5px}
+.seg span{flex:1;height:30px;display:grid;place-items:center;border-radius:8px;color:var(--gray)}
+.seg .on{background:#fff;color:var(--ink);font-weight:650;box-shadow:0 1px 3px rgba(17,20,24,.1)}
+.panel small{display:flex;justify-content:space-between;margin-top:12px;font-size:12px;color:var(--gray)}
+.panel small em{font-style:normal;background:var(--ink);color:#fff;padding:4px 12px;border-radius:99px}
+.toast{position:absolute;right:240px;bottom:28px;width:300px;background:var(--ink);color:#fff;border-radius:16px;padding:14px 16px;font-size:13.5px;z-index:8;opacity:0;transform:translateY(16px);transition:opacity .45s,transform .6s var(--ease)}
+.toast span{display:block;color:rgba(255,255,255,.7);font-size:12px;margin-top:2px}
+.story.on-7 .toast{opacity:1;transform:none}.story.on-7 .panel{opacity:0}
+.keys{position:absolute;left:50%;top:18px;translate:-50% 0;display:flex;gap:6px;z-index:9;opacity:0;transition:opacity .4s}
+.keys kbd{font:600 13px var(--font);background:#fff;border-radius:8px;padding:6px 10px;box-shadow:0 2px 0 #cfd5db,0 0 0 1px #dfe3e8}
+.story.on-4:not(.on-5) .k1{opacity:1}
+
+/* 흐름 목록 */
+.chap{position:absolute;left:max(64px,calc((100% - 1180px)/2));width:min(460px,36vw);top:calc(var(--nav-h) + 4vh);bottom:4vh;z-index:2;display:flex;flex-direction:column;justify-content:center;opacity:0;transition:opacity .6s;pointer-events:none}
+.story.on-3 .chap{opacity:1;pointer-events:auto}
+.tl-h{margin:0 0 clamp(24px,4vh,44px);font-size:clamp(32px,3.4vw,50px);font-weight:700;line-height:1.22;letter-spacing:-.045em}
+.tl-list{list-style:none;margin:0;padding:0}
+.tl-list li{border-top:1px solid #e5e8eb;padding:clamp(14px,2.2vh,22px) 0}
+.tl-list li:last-child{border-bottom:1px solid #e5e8eb}
+.tl-list h3{margin:0;font-size:clamp(19px,1.7vw,25px);font-weight:700;letter-spacing:-.035em;color:#b0b8c1;transition:color .45s}
+.tl-list h3 kbd{font:600 .7em var(--font);background:#f1f3f5;border-radius:6px;padding:2px 7px;margin-left:6px;vertical-align:2px}
+.tl-d{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.tl-d>div{overflow:hidden;min-height:0}
+.tl-d p{margin:0;padding-top:10px;font-size:clamp(15px,1.2vw,17.5px);line-height:1.65;color:var(--gray);opacity:0;transition:opacity .3s}
+.tl-list li.act h3{color:var(--ink)}
+.tl-list li.act .tl-d{grid-template-rows:1fr}
+.tl-list li.act .tl-d p{opacity:1;transition:opacity .6s .18s}
+
+/* 두 가지 쓰임 */
+.duo{padding:150px 0 120px}
+.duo-h{text-align:center;margin-bottom:56px}
+.duo-h .lead{margin-top:16px}
+.duo-g{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{border-radius:28px;background:var(--soft);padding:34px;min-height:320px;display:flex;flex-direction:column}
+.card .k{display:inline-flex;gap:6px;margin-bottom:18px}
+.card kbd{font:600 13px var(--font);background:#fff;border-radius:8px;padding:5px 10px;box-shadow:0 2px 0 #cfd5db,0 0 0 1px #dfe3e8}
+.card h3{margin:0;font-size:clamp(22px,2.2vw,28px);font-weight:700;letter-spacing:-.035em;line-height:1.35}
+.card p{margin:10px 0 0;color:var(--gray);line-height:1.65}
+.card .shot{margin-top:auto;padding-top:26px;display:flex;gap:10px}
+.card .shot i{flex:1;height:70px;border-radius:12px}
+.card.blue{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff}
+.card.blue p{color:rgba(255,255,255,.82)}
+.card.blue kbd{color:var(--ink)}
+
+/* 첫 실행 */
+.calib{padding:40px 0 140px}
+.calib-g{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.cc{border-radius:24px;background:#fff;padding:26px;box-shadow:0 0 0 1px rgba(17,20,24,.06),0 18px 44px rgba(17,20,24,.06)}
+.cc .n{font-size:14px;font-weight:650;color:var(--blue2)}
+.cc h3{margin:6px 0 8px;font-size:21px;letter-spacing:-.03em}
+.cc p{margin:0;color:var(--gray);font-size:15.5px;line-height:1.65}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0 4px}
+.grid4 i{aspect-ratio:1;border-radius:10px;background:var(--A)}
+.grid4 i.d{background:#90a25a}
+.tabs3{display:flex;background:#f1f3f5;border-radius:10px;padding:3px;margin:20px 0 4px;font-size:13px}
+.tabs3 span{flex:1;height:34px;display:grid;place-items:center;border-radius:8px;color:var(--gray)}
+.tabs3 .on{background:#fff;color:var(--ink);font-weight:650;box-shadow:0 1px 3px rgba(17,20,24,.1)}
+.slider{margin:26px 0 12px;height:6px;border-radius:9px;background:linear-gradient(90deg,var(--ink) 70%,#e3e7eb 70%);position:relative}
+.slider::after{content:'';position:absolute;left:70%;top:50%;width:20px;height:20px;margin:-10px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(17,20,24,.3)}
+
+/* 원리 */
+.route{background:var(--sky2);padding:140px 0}
+.route-in{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.route .lead{margin-top:18px}
+.formula{margin-top:28px;padding:18px 20px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px rgba(17,20,24,.06);font-size:15px;color:var(--ink2);line-height:1.7}
+.formula b{font-weight:650}
+.flow{position:relative;padding-left:34px}
+.flow::before{content:'';position:absolute;left:12px;top:30px;bottom:30px;width:2px;background:#cfe6f2}
+.nd{position:relative;display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:center;padding:14px 20px;margin-bottom:10px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px rgba(17,20,24,.06)}
+.nd::before{content:'';position:absolute;left:-26px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:99px;background:#fff;box-shadow:0 0 0 2px var(--blue)}
+.nd b{font-size:17px;letter-spacing:-.025em}
+.nd small{grid-column:1;font-size:14px;color:var(--gray);line-height:1.45}
+.nd .who{grid-column:2;grid-row:1/3;font-size:12px;font-weight:650;padding:4px 9px;border-radius:6px;background:#e6f5fd;color:var(--blue2);white-space:nowrap}
+.nd.dark{background:var(--ink);color:#fff;box-shadow:0 12px 30px rgba(17,20,24,.22)}
+.nd.dark small{color:rgba(255,255,255,.72)}
+.nd.dark .who{background:#fff;color:var(--ink)}
+
+/* 개인정보 */
+.safe{padding:140px 0 60px;text-align:center}
+.safe .lead{margin-top:16px}
+.pills{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:34px}
+.pills span{padding:10px 18px;border-radius:99px;background:var(--soft);font-weight:600;font-size:15.5px}
+
+/* 푸터 드러내기 */
+.stage-f{position:relative;--travel:560px}
+.pin{position:sticky;top:0;height:100vh;height:100svh;z-index:0}
+.under{position:absolute;inset:0;overflow:clip;background:var(--sky2)}
+.sheet{position:relative;z-index:1;background:#fff;min-height:100vh;margin-top:-100vh;margin-top:-100svh;border-radius:0 0 60px 60px;overflow:clip;box-shadow:0 18px 48px rgba(0,40,70,.07)}
+.travel{height:var(--travel)}
+.foot{position:absolute;left:0;right:0;bottom:0;height:var(--travel);background:radial-gradient(60% 70% at 18% 100%,rgba(0,169,231,.32),transparent 70%),radial-gradient(50% 60% at 85% 90%,rgba(178,232,95,.28),transparent 70%),radial-gradient(70% 80% at 55% 110%,rgba(0,134,204,.35),transparent 72%),linear-gradient(180deg,var(--sky2) 0%,#dff2fc 100%)}
+.foot-col{position:relative;width:var(--col);height:100%;margin:0 auto}
+.foot-hero{position:absolute;left:0;right:0;top:110px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.foot-title{margin:0;font-size:clamp(30px,3.6vw,46px);font-weight:700;letter-spacing:-.04em;line-height:1.28}
+.foot-sub{margin:14px 0 0;font-size:clamp(16px,1.3vw,18px);color:var(--ink2)}
+.dl{margin-top:30px;height:58px;padding:0 30px}
+.dl-meta{margin-top:12px;font-size:13.5px;color:var(--ink2)}
+.foot-row{position:absolute;left:0;right:0;bottom:40px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.foot-brand p{margin:10px 0 0;font-size:14px;line-height:1.55;color:var(--ink2)}
+.foot-links{display:flex;gap:40px}
+.foot-links div{display:flex;flex-direction:column;gap:6px}
+.foot-links a{font-size:14px;color:var(--ink2)}.foot-links a:hover{opacity:.6}
+
+/* 휴대폰 */
+@media(max-width:860px){
+  .story{height:620vh}
+  .stage,.story.on-3 .stage{left:50%;width:94vw;top:auto;bottom:3vh;height:46vh}
+  .chap{left:20px;right:20px;width:auto;top:calc(var(--nav-h) + 2vh);bottom:auto;justify-content:flex-start}
+  .tl-h{font-size:26px;margin-bottom:14px}
+  .tl-list li{padding:10px 0}
+  .tl-list h3{font-size:17px}
+  .tl-list li:not(.act){display:none}
+  .duo-g,.calib-g,.route-in{grid-template-columns:1fr}
+  .card{min-height:240px}
+  .foot-hero{top:60px}
+  .foot-row{flex-direction:column;align-items:flex-start;bottom:30px;gap:20px}
+  .sheet{border-radius:0 0 36px 36px}
+}
+@media(prefers-reduced-motion:reduce){.rv .w,.fade{opacity:1;filter:none;transform:none;transition:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<header class="nav"><div class="nav-in">
+  <a class="logo" href="#top" aria-label="ColorTap 홈"><span class="mark" aria-hidden="true"></span>ColorTap</a>
+  <nav class="nav-links" aria-label="주요 메뉴">
+    <a class="nav-link" href="#how">사용법</a>
+    <a class="nav-link" href="#why">원리</a>
+    <a class="btn btn-dark btn-sm" href="#download">다운로드</a>
+  </nav>
+</div></header>
+
+<!-- 녹색약 시뮬레이션 필터: Machado et al. 2009 deuteranomaly severity 1.0, 선형 RGB에서 계산 (SVG 필터 기본값이 linearRGB) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="deutan" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.367322 0.860646 -0.227968 0 0  0.280085 0.672501 0.047413 0 0  -0.011820 0.042940 0.968881 0 0  0 0 0 1 0"/></filter></svg>
+
+<div class="stage-f">
+<div class="pin"><div class="under">
+  <footer class="foot" id="download"><div class="foot-col">
+    <div class="foot-hero">
+      <p class="foot-title">다음에 헷갈리면, 톡 찍어 보세요</p>
+      <p class="foot-sub">설치하고 처음 1분만 보정하면 바로 쓸 수 있어요.</p>
+      <a class="btn btn-dark dl" href="#" id="dl">ColorTap 다운로드 <span aria-hidden="true">↓</span></a>
+      <p class="dl-meta">Windows 10 이상 · 버전 1.0</p>
+    </div>
+    <div class="foot-row">
+      <div class="foot-brand"><span class="mark" aria-hidden="true"></span>
+        <p>THE해커톤:DREAMERS × 서울과학고<br>© 2026 ColorTap</p></div>
+      <div class="foot-links">
+        <div><a href="#top">홈</a><a href="#how">사용법</a><a href="#why">원리</a><a href="#download">다운로드</a></div>
+        <div><a href="https://github.com/kangjunseo72/SSHShackathon_1" target="_blank" rel="noopener">GitHub</a></div>
+      </div>
+    </div>
+  </div></footer>
+</div></div>
+
+<main class="sheet" id="top">
+<section class="scene story" data-scene data-steps="0 .1 .24 .36 .48 .6 .74 .88">
+  <div class="scene-pin">
+    <div class="glow"></div>
+    <div class="hero" data-t="0 .08">
+      <h1 class="rv">헷갈리는 두 색,<br>톡 찍으면 구분돼요</h1>
+      <p class="lead fade" style="--d:500ms">ColorTap은 색각이상이 있는 사람을 위한 Windows 색 보정 앱이에요.<br>구분되지 않는 두 곳을 찍으면, 그 두 곳만 다르게 보이게 바꿔 줘요.</p>
+    </div>
+    <div class="cap" aria-hidden="true">
+      <p class="c1">범례에는 다른 색인데, 내 눈엔 같은 색<small>녹색약이 있는 사람에게는 오른쪽처럼 보일 수 있어요</small></p>
+      <p class="c2">그 두 곳만 톡 찍어서 구분할 수 있다면?</p>
+    </div>
+
+    <div class="chap" id="how">
+      <h2 class="tl-h">어떤 앱 위에서든<br>두 번 찍으면 끝</h2>
+      <ol class="tl-list">
+        <li><h3>화면을 멈춰요<kbd>Ctrl+Alt+K</kbd></h3><div class="tl-d"><div><p>보고 있던 앱 위에서 단축키를 누르면 화면이 멈추고, 커서 옆에 확대경이 나타나요.</p></div></div></li>
+        <li><h3>헷갈리는 두 곳을 찍어요</h3><div class="tl-d"><div><p>확대경으로 작은 구역도 정확하게 골라요. 두 번째로 찍은 쪽이 보정 대상이에요.</p></div></div></li>
+        <li><h3>보정 방식을 골라요<kbd>1 2 3</kbd></h3><div class="tl-d"><div><p>밝기, 색조, 줄무늬를 눌러 보며 비교해요. 고른 부분만 바뀌고 나머지 화면은 그대로예요.</p></div></div></li>
+        <li><h3>적용하고 기억해요<kbd>Enter</kbd><kbd>M</kbd></h3><div class="tl-d"><div><p>마음에 든 방식은 기억해 두었다가, 같은 색 조합을 다시 만나면 먼저 써 줘요.</p></div></div></li>
+      </ol>
+    </div>
+
+    <div class="stage" data-t=".08 .14" data-v="--in" aria-hidden="true">
+      <div class="fitbox" style="position:absolute;inset:0">
+        <div class="mon">
+          <div class="bez"><div class="scr" id="scr">
+            <div class="win">
+              <div class="wbar"><b>우리 동네 학군 지도</b> · 지도 보기 <em><span>—</span><span>☐</span><span>✕</span></em></div>
+              <div class="mapwrap" id="mapwrap"></div>
+              <div class="legend">
+                <h4>범례</h4>
+                <p><i style="background:var(--A)"></i>가 학군</p>
+                <p><i class="regBi" style="background:var(--B)"></i>나 학군</p>
+                <p><i style="background:#9fb4c8"></i>다 학군</p>
+                <p><i style="background:#c9b7cf"></i>라 학군</p>
+                <p><i style="background:#d8c79a"></i>마 학군</p>
+              </div>
+            </div>
+            <div class="task"><i></i><i></i><i class="ct"></i><i></i></div>
+            <div class="freeze"></div>
+            <div class="keys k1"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>K</kbd></div>
+            <div class="loupe" id="loupe"></div>
+            <div class="panel"><b>보정 방식</b><div class="seg"><span>1 밝기</span><span class="on">2 색조</span><span>3 줄무늬</span></div><small>Esc 취소<em>Enter 적용</em></small></div>
+            <div class="toast">적용했어요<span>이 색 조합은 다음에도 색조 보정을 먼저 써요</span></div>
+          </div></div>
+          <div class="neck"></div>
+        </div>
+      </div>
+    </div>
+    <div class="vlabel" id="vlabel" aria-hidden="true"><span>원본</span><span class="on">녹색약 시점</span></div>
+  </div>
+</section>
+
+<section class="duo col">
+  <div class="duo-h">
+    <p class="eyebrow">두 가지 보정</p>
+    <h2 class="h2 rv">평소엔 내 눈에 맞춘 필터,<br>헷갈릴 땐 두 곳만 콕</h2>
+    <p class="lead fade">화면 전체 필터 하나로는 모든 색 조합을 해결할 수 없어서, 두 가지를 함께 넣었어요.</p>
+  </div>
+  <div class="duo-g">
+    <div class="card fade"><span class="k"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>F</kbd></span>
+      <h3>전체 화면 필터</h3>
+      <p>첫 실행 검사로 고른 필터를 Windows 화면 전체에 적용해요. 단축키 하나로 켜고 꺼요.</p>
+      <div class="shot"><i style="background:linear-gradient(90deg,var(--A),var(--B))"></i><i style="background:linear-gradient(90deg,var(--A),var(--Bc))"></i></div></div>
+    <div class="card blue fade" style="--d:120ms"><span class="k"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>K</kbd></span>
+      <h3>두 곳만 국소 보정</h3>
+      <p>그래도 헷갈리는 곳이 있으면 그 두 곳만 찍어서 따로 보정해요. 나머지 화면의 색은 건드리지 않아요.</p>
+      <div class="shot"><i style="background:rgba(255,255,255,.25)"></i><i style="background:#fff"></i></div></div>
+  </div>
+</section>
+
+<section class="calib col">
+  <p class="eyebrow">첫 실행 보정</p>
+  <h2 class="h2 rv">내 눈에 맞추는 데<br>1분이면 돼요</h2>
+  <div class="calib-g">
+    <div class="cc fade"><span class="n">1</span><h3>다른 색 하나 고르기</h3><p>네 칸 중 다른 색 하나를 고르는 문제 8개예요. 모르겠으면 넘어가도 되고, 틀린 조합은 위치를 바꿔 한 번 더 나와요.</p><div class="grid4" aria-hidden="true"><i></i><i></i><i class="d"></i><i></i></div></div>
+    <div class="cc fade" style="--d:100ms"><span class="n">2</span><h3>보정 방식 비교하기</h3><p>어려웠던 색 조합에 원본, 색조 조정, 밝기 차이 늘리기를 적용해 보고 마음에 드는 것을 골라요.</p><div class="tabs3" aria-hidden="true"><span>원본</span><span class="on">색조 조정</span><span>밝기 차이</span></div></div>
+    <div class="cc fade" style="--d:200ms"><span class="n">3</span><h3>새 그림에서 확인하기</h3><p>처음 보는 그림에서 원본과 보정본을 비교하고 강도를 맞춰요. 원본으로 시작할 수도 있어요.</p><div class="slider" aria-hidden="true"></div></div>
+  </div>
+</section>
+
+<section class="route" id="why"><div class="col route-in">
+  <div>
+    <p class="eyebrow">원리</p>
+    <h2 class="h2 rv">어려웠던 색 조합을<br>기준으로 필터를 골라요</h2>
+    <p class="lead fade">정해진 필터 하나를 씌우지 않아요. 검사에서 내가 실제로 헷갈린 색 조합의 차이를 가장 크게 벌리는 필터를 계산해요.</p>
+    <div class="formula fade"><b>점수</b> = 어려웠던 색 조합의 차이가 늘어난 정도 − 0.18 × 원래 색이 바뀐 정도<br>여러 후보 필터 중 점수가 가장 높은 것을 골라요. 구분은 잘 되면서 원래 화면에서 덜 벗어나는 필터가 이겨요.</div>
+  </div>
+  <div class="flow">
+    <div class="nd fade"><b>검사 결과 기록</b><small>색 조합마다 표시 횟수와 어려웠던 횟수</small><span class="who">내 컴퓨터</span></div>
+    <div class="nd fade" style="--d:80ms"><b>후보 필터 만들기</b><small>RGB 채널을 섞는 3×3 행렬 여러 개</small><span class="who">내 컴퓨터</span></div>
+    <div class="nd dark fade" style="--d:160ms"><b>점수 매기기</b><small>어려웠던 조합일수록 가중치를 크게</small><span class="who">ColorTap</span></div>
+    <div class="nd fade" style="--d:240ms"><b>화면 전체에 적용</b><small>Windows Magnification API로 색 변환</small><span class="who">Windows</span></div>
+    <div class="nd fade" style="--d:320ms"><b>두 곳 국소 보정</b><small>찍은 두 점 주변 픽셀만 계산해 위에 덧입힘</small><span class="who">내 컴퓨터</span></div>
+  </div>
+</div></section>
+
+<section class="safe col">
+  <p class="eyebrow">개인정보</p>
+  <h2 class="h2 rv">화면은 내 컴퓨터 밖으로<br>나가지 않아요</h2>
+  <p class="lead fade">서버도, AI API도 쓰지 않아요. 화면 캡처는 두 곳을 고르는 동안 메모리에서만 쓰고, 검사 결과는 내 컴퓨터에만 저장해요.</p>
+  <div class="pills fade"><span>서버 전송 없음</span><span>인터넷 없이 작동</span><span>설정은 내 PC에만</span></div>
+</section>
+<div style="height:120px"></div>
+</main>
+<div class="travel"></div>
+</div>
+
+<script>
+// 지도: 구역 A(가 학군), B(나 학군)는 녹색약에게 거의 같게 보이는 쌍 (시뮬레이션 ΔE 약 1.2, 원본 ΔE 약 39)
+const MAP = `<svg viewBox="0 0 540 484" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<rect width="540" height="484" fill="#e3edf2"/>
+<g stroke="#fff" stroke-width="3" stroke-linejoin="round">
+<path d="M70 90 L190 60 L230 150 L120 190 L50 160Z" fill="#d8c79a"/>
+<path d="M190 60 L330 50 L350 140 L230 150Z" fill="#9fb4c8"/>
+<path d="M330 50 L470 80 L490 170 L350 140Z" fill="#c9b7cf"/>
+<path d="M50 160 L120 190 L150 300 L60 290Z" fill="#9fb4c8"/>
+<path d="M120 190 L230 150 L260 290 L150 300Z" fill="#86a35b"/>
+<path class="regB" d="M230 150 L350 140 L380 280 L260 290Z" fill="#c08a62"/>
+<path d="M350 140 L490 170 L480 290 L380 280Z" fill="#d8c79a"/>
+<path d="M60 290 L150 300 L180 410 L80 400Z" fill="#c9b7cf"/>
+<path d="M150 300 L260 290 L290 420 L180 410Z" fill="#c08a62" class="regB"/>
+<path d="M260 290 L380 280 L400 410 L290 420Z" fill="#86a35b"/>
+<path d="M380 280 L480 290 L470 400 L400 410Z" fill="#9fb4c8"/>
+</g>
+<g class="q" fill="#111418" font-family="Pretendard Variable,sans-serif" font-weight="700" font-size="30" text-anchor="middle"><text x="190" y="250">?</text><text x="305" y="225">?</text></g>
+<g class="mk mkA"><circle cx="190" cy="240" r="16" fill="#111418"/><text x="190" y="246" fill="#fff" font-size="16" font-weight="700" text-anchor="middle" font-family="sans-serif">A</text></g>
+<g class="mk mkB"><circle cx="305" cy="215" r="16" fill="#111418"/><text x="305" y="221" fill="#fff" font-size="16" font-weight="700" text-anchor="middle" font-family="sans-serif">B</text></g>
+</svg>`;
+const mw = document.getElementById('mapwrap');
+mw.innerHTML = `<div class="views"><div class="v1" style="position:absolute;inset:0">${MAP}</div><div class="v2 sim" style="position:absolute;inset:0">${MAP}</div></div>`;
+document.getElementById('loupe').innerHTML = MAP;
+
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+// 글자 등장
+for (const el of document.querySelectorAll('.rv')) {
+  let i = 0;
+  const wrap = node => { for (const n of [...node.childNodes]) {
+    if (n.nodeType === 3) { const f = document.createDocumentFragment();
+      for (const part of n.textContent.split(/(\s+)/)) { if (!part) continue;
+        if (/^\s+$/.test(part)) { f.append(part); continue; }
+        const s = document.createElement('span'); s.className = 'w'; s.style.setProperty('--i', i++); s.textContent = part; f.append(s); }
+      n.replaceWith(f);
+    } else if (n.nodeType === 1 && n.tagName !== 'BR') wrap(n); } };
+  wrap(el);
+}
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+document.querySelectorAll('.rv, .fade').forEach(el => io.observe(el));
+
+// 스크롤 장면 엔진
+const scenes = [...document.querySelectorAll('[data-scene]')].map(el => ({
+  el, step: -1,
+  steps: el.dataset.steps ? el.dataset.steps.split(' ').map(Number) : null,
+  parts: [...el.querySelectorAll('[data-t]')].map(n => { const [a, b] = n.dataset.t.split(' ').map(Number); return { n, a, b, name: n.dataset.v || '--t', v: '' }; }),
+}));
+const story = document.querySelector('.story'), lis = [...story.querySelectorAll('.tl-list li')];
+const vlabel = document.getElementById('vlabel');
+// 단계 → 흐름 목록 항목: 3 시작, 4 멈춤, 5 두 곳, 6 방식, 7 적용
+const CH = { 3: 0, 4: 0, 5: 1, 6: 2, 7: 3 };
+function run() {
+  const vh = document.documentElement.clientHeight;
+  const rects = scenes.map(s => s.el.getBoundingClientRect());
+  scenes.forEach((s, i) => {
+    const r = rects[i];
+    if (r.bottom < -vh || r.top > vh * 2) return;
+    const p = clamp(-r.top / Math.max(1, r.height - vh));
+    for (const x of s.parts) {
+      const v = ease(clamp((p - x.a) / (x.b - x.a))).toFixed(3);
+      if (v !== x.v) { x.v = v; x.n.style.setProperty(x.name, v); }
+    }
+    if (s.steps) {
+      let k = 0; s.steps.forEach((v, j) => { if (p >= v) k = j; });
+      if (k !== s.step) {
+        s.step = k; s.steps.forEach((_, j) => s.el.classList.toggle('on-' + j, j <= k));
+        lis.forEach((li, j) => li.classList.toggle('act', j === CH[k]));
+      }
+      // 녹색약 시점: 문제 장면에서 서서히 켜지고 계속 유지
+      const sv = ease(clamp((p - .14) / .08)).toFixed(3);
+      mw.style.setProperty('--s', sv); vlabel.style.setProperty('--s', sv);
+    }
+  });
+}
+// 목업 배율 맞추기 (1000×640 고정 크기)
+const box = document.querySelector('.fitbox'), mon = document.querySelector('.mon'), stage = document.querySelector('.stage');
+function fit() {
+  const s = Math.min(box.clientWidth / 1000, box.clientHeight / 640, 1.1);
+  mon.style.setProperty('--fit', s.toFixed(4));
+  const r = stage.getBoundingClientRect();
+  vlabel.style.left = (r.left + r.width / 2) + 'px';
+  vlabel.style.top = (stage.offsetTop + (stage.offsetHeight - 640 * s) / 2 - 4) + 'px';
+  vlabel.style.position = 'absolute'; vlabel.style.translate = '-50% -100%';
+}
+new ResizeObserver(fit).observe(box); stage.addEventListener('transitionend', fit);
+let ticking = false;
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; run(); }); } }, { passive: true });
+addEventListener('resize', () => { fit(); run(); });
+fit(); run();
+</script>
+</body>
+</html>
