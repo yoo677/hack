@@ -42,14 +42,26 @@ a{color:inherit;text-decoration:none}
 /* 장면 */
 .scene{position:relative}
 .scene-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}
-.story{height:700vh}
+.story{height:640vh}
 .story .scene-pin{background:linear-gradient(180deg,#fff 0%,#fff 50%,#f1f3f6 85%,#fff 100%)}
 .glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(42% 52% at 12% 4%,rgba(158,219,248,.5),transparent 70%),radial-gradient(34% 44% at 92% 2%,rgba(198,235,250,.6),transparent 70%),radial-gradient(28% 34% at 54% 20%,rgba(214,244,188,.32),transparent 70%);transition:opacity 1.2s}
 .story.on-1 .glow{opacity:.35}
 .hero{position:absolute;left:0;right:0;top:50%;padding:calc(var(--nav-h)/2) 24px 0;text-align:center;z-index:3;opacity:calc(1 - var(--t,0));transform:translateY(calc(-50% - var(--t,0)*56px));filter:blur(calc(var(--t,0)*12px))}
 .hero h1{font-size:clamp(44px,6.4vw,92px);font-weight:700;line-height:1.14;letter-spacing:-.045em;margin:0}
 .hero .lead{margin-top:26px}
-.story.on-1 .hero{visibility:hidden}
+.top-hero{position:relative;height:100vh;height:100svh;overflow:clip}
+.why{padding:120px 0 140px}
+.why-h{text-align:center;max-width:780px;margin:0 auto 60px}
+.why-h .lead{margin-top:18px}
+.why-g{display:grid;grid-template-columns:1fr 1fr;gap:32px;max-width:900px;margin:0 auto}
+.ph{margin:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.ph-f{width:min(290px,100%);border-radius:36px;padding:9px;background:#15181d;box-shadow:0 1px 2px rgba(17,20,24,.05),0 18px 44px rgba(17,20,24,.13),0 50px 90px rgba(36,64,112,.14)}
+.ph-f img{width:100%;height:auto;display:block;border-radius:28px}
+.ph h3{margin:28px 0 8px;font-size:clamp(20px,1.9vw,24px);font-weight:700;letter-spacing:-.03em}
+.ph p{margin:0 auto;max-width:360px;color:var(--gray);font-size:16px;line-height:1.65}
+.why-end{text-align:center;margin:64px 0 0;font-size:clamp(20px,2.1vw,28px);font-weight:700;letter-spacing:-.035em;line-height:1.45}
+.why-end span{color:var(--blue2)}
+@media(max-width:720px){.why-g{grid-template-columns:1fr;gap:48px}}
 
 /* 장면 제목 */
 .cap{position:absolute;left:24px;right:24px;top:calc(var(--nav-h) + 4vh);z-index:3;text-align:center;font-size:clamp(24px,2.7vw,40px);font-weight:700;line-height:1.25;letter-spacing:-.035em}
@@ -311,13 +323,36 @@ a{color:inherit;text-decoration:none}
 </div></div>
 
 <main class="sheet" id="top">
-<section class="scene story" data-scene data-steps="0 .1 .24 .36 .48 .6 .74 .88">
+<section class="top-hero">
+  <div class="glow"></div>
+  <div class="hero">
+    <h1 class="rv">헷갈리는 두 색,<br>톡 찍으면 구분돼요</h1>
+    <p class="lead fade" style="--d:500ms">ColorTap은 색각이상이 있는 사람을 위한 Windows 색 보정 앱이에요.<br>구분되지 않는 두 곳을 찍으면, 그 두 곳만 다르게 보이게 바꿔 줘요.</p>
+  </div>
+</section>
+
+<section class="why col" id="bg">
+  <div class="why-h">
+    <p class="eyebrow">만든 이유</p>
+    <h2 class="h2 rv">휴대폰에 있는 색상 필터로는<br>부족했어요</h2>
+    <p class="lead fade">아이폰과 갤럭시 모두 접근성 설정에 색상 필터가 있어요. 그런데 직접 써 보니 색각이상이 있는 사람이 원하는 걸 해 주지는 못했어요.</p>
+  </div>
+  <div class="why-g">
+    <figure class="ph fade">
+      <div class="ph-f"><img src="/img/iphone-filter.jpg" alt="아이폰 설정의 색상 필터 화면. 육각형 색 견본 위에 색상 필터 켜기 스위치만 있다" width="540" height="700" loading="lazy"></div>
+      <figcaption><h3>아이폰 색상 필터</h3><p>필터 종류를 고르고 강도를 맞추는 건 사용자 몫이에요. 어떤 설정이 내 눈에 맞는지 알려 주지 않아서, 맞추는 과정이 직관적이지 않아요.</p></figcaption>
+    </figure>
+    <figure class="ph fade" style="--d:120ms">
+      <div class="ph-f"><img src="/img/galaxy-filter.jpg" alt="갤럭시 설정의 색상 필터 화면. 전체 화면에 색상 필터를 추가한다는 설명과 불투명도 20~60% 슬라이더, 파란색 같은 색 목록이 있다" width="540" height="700" loading="lazy"></div>
+      <figcaption><h3>갤럭시 색상 필터</h3><p>전체 화면에 색 하나를 덧씌우는 방식이에요. 고를 수 있는 건 색과 불투명도(20~60%)뿐이라, 다룰 수 있는 범위가 좁아요.</p></figcaption>
+    </figure>
+  </div>
+  <p class="why-end fade">두 방식 모두 화면 전체를 한꺼번에 바꿔요.<br><span>지금 헷갈리는 두 색만</span> 구분하고 싶어도, 다른 색까지 전부 달라져요.</p>
+</section>
+
+<section class="scene story" data-scene data-steps="0 .02 .24 .36 .48 .6 .74 .88">
   <div class="scene-pin">
     <div class="glow"></div>
-    <div class="hero" data-t="0 .08">
-      <h1 class="rv">헷갈리는 두 색,<br>톡 찍으면 구분돼요</h1>
-      <p class="lead fade" style="--d:500ms">ColorTap은 색각이상이 있는 사람을 위한 Windows 색 보정 앱이에요.<br>구분되지 않는 두 곳을 찍으면, 그 두 곳만 다르게 보이게 바꿔 줘요.</p>
-    </div>
     <div class="cap" aria-hidden="true">
       <p class="c1">범례에는 다른 색인데, 내 눈엔 같은 색<small>녹색약이 있는 사람에게는 오른쪽처럼 보일 수 있어요</small></p>
       <p class="c2">그 두 곳만 톡 찍어서 구분할 수 있다면?</p>
@@ -333,7 +368,7 @@ a{color:inherit;text-decoration:none}
       </ol>
     </div>
 
-    <div class="stage" data-t=".08 .14" data-v="--in" aria-hidden="true">
+    <div class="stage" data-t="0 .07" data-v="--in" aria-hidden="true">
       <div class="fitbox" style="position:absolute;inset:0">
         <div class="mon">
           <div class="bez"><div class="scr" id="scr">
