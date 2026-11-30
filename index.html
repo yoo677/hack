@@ -83,12 +83,16 @@ a{color:inherit;text-decoration:none}
 .views{position:absolute;inset:0}
 .views .v2{opacity:var(--s,0)}
 .vlabel{position:absolute;left:50%;top:-44px;translate:-50% 0;display:flex;gap:6px;background:#fff;border-radius:99px;padding:4px;box-shadow:0 0 0 1px rgba(17,20,24,.06),0 8px 20px rgba(17,20,24,.08);font-size:13px;font-weight:600;white-space:nowrap;z-index:4;opacity:var(--s,0)}
-.vlabel span{padding:5px 12px;border-radius:99px;color:var(--gray)}
-.vlabel .on{background:var(--ink);color:#fff}
+.vlabel button{font:inherit;border:0;background:none;cursor:pointer;padding:5px 12px;border-radius:99px;color:var(--gray);transition:background-color .2s,color .2s}
+.vlabel button:hover{color:var(--ink)}
+.vlabel button.on{background:var(--ink);color:#fff}
+.story:not(.on-1) .vlabel{pointer-events:none}
 
 /* 보정 표시 */
 .regB{transition:fill .6s}
 .story.on-6 .regB{fill:var(--Bc)}
+.story.on-6[data-mode=bright] .regB{fill:#7a5236}
+.story.on-6[data-mode=stripe] .regB{fill:url(#stB)}
 .mk{opacity:0;transition:opacity .3s,transform .5s var(--ease);transform-box:fill-box;transform-origin:center;transform:scale(.4)}
 .story.on-4 .mkA,.story.on-5 .mkB{opacity:1;transform:none}
 .q{opacity:0;transition:opacity .4s}
@@ -104,9 +108,11 @@ a{color:inherit;text-decoration:none}
 .loupe::after{content:'';position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border:2px solid var(--ink);border-radius:50%}
 .panel{position:absolute;right:240px;bottom:28px;width:300px;background:#fff;border-radius:20px;padding:16px;z-index:7;box-shadow:0 1px 2px rgba(17,20,24,.05),0 18px 44px rgba(17,20,24,.13),0 50px 90px rgba(36,64,112,.14);opacity:0;transform:translateY(16px);transition:opacity .45s,transform .6s var(--ease)}
 .story.on-6 .panel{opacity:1;transform:none}
+.panel,.toast{pointer-events:none}.story.on-6:not(.on-7) .panel{pointer-events:auto}
 .panel b{display:block;font-size:14px;margin-bottom:10px}
 .seg{display:flex;background:#f1f3f5;border-radius:10px;padding:3px;font-size:12.5px}
-.seg span{flex:1;height:30px;display:grid;place-items:center;border-radius:8px;color:var(--gray)}
+.seg button{flex:1;height:30px;display:grid;place-items:center;border-radius:8px;color:var(--gray);font:inherit;border:0;background:none;cursor:pointer}
+.seg button:hover{color:var(--ink)}
 .seg .on{background:#fff;color:var(--ink);font-weight:650;box-shadow:0 1px 3px rgba(17,20,24,.1)}
 .panel small{display:flex;justify-content:space-between;margin-top:12px;font-size:12px;color:var(--gray)}
 .panel small em{font-style:normal;background:var(--ink);color:#fff;padding:4px 12px;border-radius:99px}
@@ -157,13 +163,22 @@ a{color:inherit;text-decoration:none}
 .cc h3{margin:6px 0 8px;font-size:21px;letter-spacing:-.03em}
 .cc p{margin:0;color:var(--gray);font-size:15.5px;line-height:1.65}
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0 4px}
-.grid4 i{aspect-ratio:1;border-radius:10px;background:var(--A)}
-.grid4 i.d{background:#90a25a}
+.grid4 button{aspect-ratio:1;border-radius:10px;background:var(--A);border:0;cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s}
+.grid4 button:hover{transform:scale(1.05)}
+.grid4 button:active{transform:scale(.95)}
+.grid4 button.ok{box-shadow:0 0 0 3px var(--ink)}
+.grid4 button.no{animation:shake .35s}
+@keyframes shake{25%{translate:-4px 0}75%{translate:4px 0}}
+.qmsg{min-height:24px;margin:10px 0 0!important;font-size:14px!important;font-weight:600;color:var(--ink2)!important}
+.mini{all:unset;cursor:pointer;font-size:13px;color:var(--blue2);font-weight:600}
 .tabs3{display:flex;background:#f1f3f5;border-radius:10px;padding:3px;margin:20px 0 4px;font-size:13px}
-.tabs3 span{flex:1;height:34px;display:grid;place-items:center;border-radius:8px;color:var(--gray)}
+.tabs3 button{flex:1;height:34px;display:grid;place-items:center;border-radius:8px;color:var(--gray);font:inherit;border:0;background:none;cursor:pointer}
+.tabs3 button:hover{color:var(--ink)}
+.pair{display:flex;gap:8px;margin-top:12px}
+.pair i{flex:1;height:46px;border-radius:10px;transition:background-color .4s}
+.rng{width:100%;margin:22px 0 4px;accent-color:var(--ink);cursor:pointer}
+.rngv{font-size:14px;font-weight:600;color:var(--ink2)}
 .tabs3 .on{background:#fff;color:var(--ink);font-weight:650;box-shadow:0 1px 3px rgba(17,20,24,.1)}
-.slider{margin:26px 0 12px;height:6px;border-radius:9px;background:linear-gradient(90deg,var(--ink) 70%,#e3e7eb 70%);position:relative}
-.slider::after{content:'';position:absolute;left:70%;top:50%;width:20px;height:20px;margin:-10px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(17,20,24,.3)}
 
 /* 원리 */
 .route{background:var(--sky2);padding:140px 0}
@@ -182,11 +197,46 @@ a{color:inherit;text-decoration:none}
 .nd.dark small{color:rgba(255,255,255,.72)}
 .nd.dark .who{background:#fff;color:var(--ink)}
 
+
+/* 스마트 글래스 구상: 스크롤에 따라 옆모습에서 정면으로 회전, 정면이 되면 렌즈에 보정 화면 */
+.glass{height:340vh}
+.glass .scene-pin{background:linear-gradient(180deg,#fff 0%,#eef4f8 100%)}
+.gl-in{height:100%;width:var(--col);margin:0 auto;display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:center;padding-top:var(--nav-h)}
+.gl-txt .lead{margin-top:18px}
+.gl-note{margin-top:22px;font-size:13.5px;color:var(--gray2)}
+.gl-list{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-direction:column;gap:10px}
+.gl-list li{font-weight:600;color:#b0b8c1;transition:color .4s}
+.glass.on-1 .gl-list li:nth-child(1),.glass.on-2 .gl-list li:nth-child(2),.glass.on-3 .gl-list li:nth-child(3){color:var(--ink)}
+.gl-view{position:relative;height:70vh;perspective:1400px;display:grid;place-items:center}
+.gl-floor{position:absolute;left:12%;right:12%;bottom:12%;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(30,48,80,.22),transparent)}
+.hs{position:relative;width:440px;height:200px;transform-style:preserve-3d;scale:var(--gfit,1);
+  transform:rotateX(calc(14deg - var(--r,0)*10deg)) rotateY(calc(-78deg + var(--r,0)*78deg))}
+.hs > *{position:absolute;backface-visibility:hidden}
+.shell{inset:0;border-radius:110px/96px;background:linear-gradient(180deg,#eef0f3 0%,#c9ced5 55%,#a9b0b9 100%);transform:translateZ(-14px)}
+.shell.back{transform:translateZ(-60px) scale(.94);background:linear-gradient(180deg,#d9dde2,#9aa1ab);backface-visibility:visible}
+.visor{inset:6px;border-radius:104px/90px;overflow:hidden;transform:translateZ(18px);
+  background:radial-gradient(70% 90% at 30% 20%,rgba(255,255,255,.22),transparent 60%),linear-gradient(180deg,#1d2330,#07090d 70%);
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18)}
+.visor::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.18) 0%,transparent 35%);pointer-events:none}
+.ar{position:absolute;inset:16px 34px;border-radius:70px/60px;overflow:hidden;opacity:var(--v,0);transition:opacity .3s}
+.ar svg{width:100%;height:100%;display:block}
+.ar b{position:absolute;right:18px;top:16px;font-size:11px;font-weight:650;color:#fff;background:rgba(0,169,231,.85);padding:3px 8px;border-radius:6px}
+.side{top:22px;width:150px;height:156px;border-radius:24px;background:linear-gradient(180deg,#e7eaee,#b7bdc5)}
+.side.l{left:0;transform-origin:left center;transform:rotateY(90deg) translateZ(-1px);backface-visibility:visible}
+.side.r{right:0;transform-origin:right center;transform:rotateY(-90deg) translateZ(-1px);backface-visibility:visible}
+.strap{top:62px;width:260px;height:72px;border-radius:36px;background:linear-gradient(180deg,#5b6470,#2f353d)}
+.strap.l{left:0;transform-origin:left center;transform:rotateY(90deg) translateX(-150px) translateZ(4px);backface-visibility:visible}
+.strap.r{right:0;transform-origin:right center;transform:rotateY(-90deg) translateX(150px) translateZ(4px);backface-visibility:visible}
+.cam{width:10px;height:10px;border-radius:50%;background:#0b0d12;box-shadow:inset 0 0 0 2px #39404b;top:18px;transform:translateZ(19px)}
+.cam.a{left:150px}.cam.b{right:150px}
+.gl-cap{position:absolute;left:50%;bottom:4%;translate:-50% 0;font-size:14px;font-weight:600;color:var(--gray);opacity:var(--v,0);white-space:nowrap}
+@media(max-width:860px){.gl-in{grid-template-columns:1fr;gap:0;align-content:center}.gl-view{height:44vh}.gl-list{display:none}.glass{height:300vh}}
+
 /* 개인정보 */
 .safe{padding:140px 0 60px;text-align:center}
 .safe .lead{margin-top:16px}
 .pills{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:34px}
-.pills span{padding:10px 18px;border-radius:99px;background:var(--soft);font-weight:600;font-size:15.5px}
+.pills span{padding:10px 18px;border-radius:12px;background:var(--soft);font-weight:600;font-size:15.5px;cursor:default}
 
 /* 푸터 드러내기 */
 .stage-f{position:relative;--travel:560px}
@@ -232,6 +282,7 @@ a{color:inherit;text-decoration:none}
   <nav class="nav-links" aria-label="주요 메뉴">
     <a class="nav-link" href="#how">사용법</a>
     <a class="nav-link" href="#why">원리</a>
+    <a class="nav-link" href="#next">스마트 글래스</a>
     <a class="btn btn-dark btn-sm" href="#download">다운로드</a>
   </nav>
 </div></header>
@@ -302,14 +353,14 @@ a{color:inherit;text-decoration:none}
             <div class="freeze"></div>
             <div class="keys k1"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>K</kbd></div>
             <div class="loupe" id="loupe"></div>
-            <div class="panel"><b>보정 방식</b><div class="seg"><span>1 밝기</span><span class="on">2 색조</span><span>3 줄무늬</span></div><small>Esc 취소<em>Enter 적용</em></small></div>
-            <div class="toast">적용했어요<span>이 색 조합은 다음에도 색조 보정을 먼저 써요</span></div>
+            <div class="panel"><b>보정 방식</b><div class="seg" id="seg"><button type="button" data-m="bright">1 밝기</button><button type="button" data-m="hue" class="on">2 색조</button><button type="button" data-m="stripe">3 줄무늬</button></div><small>Esc 취소<em>Enter 적용</em></small></div>
+            <div class="toast">적용했어요<span id="toastm">이 색 조합은 다음에도 색조 보정을 먼저 써요</span></div>
           </div></div>
           <div class="neck"></div>
         </div>
       </div>
     </div>
-    <div class="vlabel" id="vlabel" aria-hidden="true"><span>원본</span><span class="on">녹색약 시점</span></div>
+    <div class="vlabel" id="vlabel" role="group" aria-label="보기 전환"><button type="button" data-s="0">원본</button><button type="button" data-s="1" class="on">녹색약 시점</button></div>
   </div>
 </section>
 
@@ -335,9 +386,9 @@ a{color:inherit;text-decoration:none}
   <p class="eyebrow">첫 실행 보정</p>
   <h2 class="h2 rv">내 눈에 맞추는 데<br>1분이면 돼요</h2>
   <div class="calib-g">
-    <div class="cc fade"><span class="n">1</span><h3>다른 색 하나 고르기</h3><p>네 칸 중 다른 색 하나를 고르는 문제 8개예요. 모르겠으면 넘어가도 되고, 틀린 조합은 위치를 바꿔 한 번 더 나와요.</p><div class="grid4" aria-hidden="true"><i></i><i></i><i class="d"></i><i></i></div></div>
-    <div class="cc fade" style="--d:100ms"><span class="n">2</span><h3>보정 방식 비교하기</h3><p>어려웠던 색 조합에 원본, 색조 조정, 밝기 차이 늘리기를 적용해 보고 마음에 드는 것을 골라요.</p><div class="tabs3" aria-hidden="true"><span>원본</span><span class="on">색조 조정</span><span>밝기 차이</span></div></div>
-    <div class="cc fade" style="--d:200ms"><span class="n">3</span><h3>새 그림에서 확인하기</h3><p>처음 보는 그림에서 원본과 보정본을 비교하고 강도를 맞춰요. 원본으로 시작할 수도 있어요.</p><div class="slider" aria-hidden="true"></div></div>
+    <div class="cc fade"><span class="n">1</span><h3>다른 색 하나 고르기</h3><p>네 칸 중 다른 색 하나를 고르는 문제 8개예요. 모르겠으면 넘어가도 되고, 틀린 조합은 위치를 바꿔 한 번 더 나와요.</p><div class="grid4" id="quiz"><button type="button" aria-label="1번 색 칸"></button><button type="button" aria-label="2번 색 칸"></button><button type="button" aria-label="3번 색 칸"></button><button type="button" aria-label="4번 색 칸"></button></div><p class="qmsg" id="qmsg" aria-live="polite">직접 눌러 보세요</p></div>
+    <div class="cc fade" style="--d:100ms"><span class="n">2</span><h3>보정 방식 비교하기</h3><p>어려웠던 색 조합에 원본, 색조 조정, 밝기 차이 늘리기를 적용해 보고 마음에 드는 것을 골라요.</p><div class="tabs3" id="tabs3"><button type="button" data-k="orig">원본</button><button type="button" data-k="hue" class="on">색조 조정</button><button type="button" data-k="bright">밝기 차이</button></div><div class="pair" id="pair" aria-hidden="true"><i style="background:var(--A)"></i><i style="background:var(--Bc)"></i></div></div>
+    <div class="cc fade" style="--d:200ms"><span class="n">3</span><h3>새 그림에서 확인하기</h3><p>처음 보는 그림에서 원본과 보정본을 비교하고 강도를 맞춰요. 원본으로 시작할 수도 있어요.</p><input class="rng" id="rng" type="range" min="0" max="100" value="70" aria-label="보정 강도"><div class="pair" id="pair2" aria-hidden="true"><i style="background:var(--A)"></i><i id="pb"></i></div><p class="qmsg rngv" id="rngv">보정 강도 70%</p></div>
   </div>
 </section>
 
@@ -357,6 +408,31 @@ a{color:inherit;text-decoration:none}
   </div>
 </div></section>
 
+
+<section class="scene glass" data-scene data-steps="0 .3 .55 .78" id="next">
+  <div class="scene-pin"><div class="gl-in">
+    <div class="gl-txt">
+      <p class="eyebrow">다음 단계 · 구상</p>
+      <h2 class="h2 rv">화면 밖의 색도<br>구분할 수 있다면</h2>
+      <p class="lead fade">발표에서 받은 피드백으로 시작한 구상이에요. ColorTap을 스마트 글래스에 넣으면 모니터 속 지도뿐 아니라 눈앞의 안내도, 표지판, 그래프 인쇄물에서도 헷갈리는 두 곳을 바로 구분할 수 있어요.</p>
+      <ul class="gl-list"><li>보고 있는 곳을 그대로 인식해요</li><li>두 곳을 바라보고 손가락으로 톡</li><li>렌즈 위에 그 두 곳만 보정해서 덧입혀요</li></ul>
+      <p class="gl-note">아직 개발하지 않은 구상 화면이에요. 특정 회사의 실제 기기가 아니라 그림으로 표현했어요.</p>
+    </div>
+    <div class="gl-view" aria-hidden="true">
+      <div class="gl-floor"></div>
+      <div class="hs" data-t="0 .62" data-v="--r">
+        <div class="shell back"></div>
+        <div class="strap l"></div><div class="strap r"></div>
+        <div class="side l"></div><div class="side r"></div>
+        <div class="shell"></div>
+        <div class="visor"><div class="ar" id="ar" data-t=".6 .8" data-v="--v"><b>보정 중</b></div></div>
+        <div class="cam a"></div><div class="cam b"></div>
+      </div>
+      <p class="gl-cap" id="glcap">렌즈 속: 가 학군과 나 학군이 또렷하게 구분돼요</p>
+    </div>
+  </div></div>
+</section>
+
 <section class="safe col">
   <p class="eyebrow">개인정보</p>
   <h2 class="h2 rv">화면은 내 컴퓨터 밖으로<br>나가지 않아요</h2>
@@ -371,7 +447,7 @@ a{color:inherit;text-decoration:none}
 <script>
 // 지도: 구역 A(가 학군), B(나 학군)는 녹색약에게 거의 같게 보이는 쌍 (시뮬레이션 ΔE 약 1.2, 원본 ΔE 약 39)
 const MAP = `<svg viewBox="0 0 540 484" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-<rect width="540" height="484" fill="#e3edf2"/>
+<defs><pattern id="stB" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#c08a62"/><rect width="6" height="14" fill="#3a2a1e" opacity=".75"/></pattern></defs><rect width="540" height="484" fill="#e3edf2"/>
 <g stroke="#fff" stroke-width="3" stroke-linejoin="round">
 <path d="M70 90 L190 60 L230 150 L120 190 L50 160Z" fill="#d8c79a"/>
 <path d="M190 60 L330 50 L350 140 L230 150Z" fill="#9fb4c8"/>
@@ -392,6 +468,8 @@ const MAP = `<svg viewBox="0 0 540 484" preserveAspectRatio="xMidYMid slice" xml
 const mw = document.getElementById('mapwrap');
 mw.innerHTML = `<div class="views"><div class="v1" style="position:absolute;inset:0">${MAP}</div><div class="v2 sim" style="position:absolute;inset:0">${MAP}</div></div>`;
 document.getElementById('loupe').innerHTML = MAP;
+// 스마트 글래스 렌즈 속 화면: 녹색약 시점 + 나 학군 보정(색조)
+document.getElementById('ar').insertAdjacentHTML('afterbegin', `<div class="sim" style="position:absolute;inset:0">${MAP.replace(/fill="#c08a62"/g, 'fill="#6f8fc8"')}</div>`);
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -419,6 +497,23 @@ const scenes = [...document.querySelectorAll('[data-scene]')].map(el => ({
 }));
 const story = document.querySelector('.story'), lis = [...story.querySelectorAll('.tl-list li')];
 const vlabel = document.getElementById('vlabel');
+const vbtns = [...vlabel.querySelectorAll('button')];
+let manualS = null;
+vbtns.forEach(b => b.addEventListener('click', () => { manualS = +b.dataset.s; run(); }));
+// 보정 방식 1·2·3: 버튼이나 숫자 키로 바꿈
+const MODES = { bright: '밝기', hue: '색조', stripe: '줄무늬' };
+const seg = [...document.querySelectorAll('#seg button')];
+function setMode(m) {
+  story.dataset.mode = m;
+  seg.forEach(b => b.classList.toggle('on', b.dataset.m === m));
+  document.getElementById('toastm').textContent = `이 색 조합은 다음에도 ${MODES[m]} 보정을 먼저 써요`;
+}
+seg.forEach(b => b.addEventListener('click', () => setMode(b.dataset.m)));
+addEventListener('keydown', e => {
+  if (!story.classList.contains('on-6') || story.classList.contains('on-7')) return;
+  const m = { '1': 'bright', '2': 'hue', '3': 'stripe' }[e.key]; if (m) setMode(m);
+});
+setMode('hue');
 // 단계 → 흐름 목록 항목: 3 시작, 4 멈춤, 5 두 곳, 6 방식, 7 적용
 const CH = { 3: 0, 4: 0, 5: 1, 6: 2, 7: 3 };
 function run() {
@@ -436,11 +531,14 @@ function run() {
       let k = 0; s.steps.forEach((v, j) => { if (p >= v) k = j; });
       if (k !== s.step) {
         s.step = k; s.steps.forEach((_, j) => s.el.classList.toggle('on-' + j, j <= k));
-        lis.forEach((li, j) => li.classList.toggle('act', j === CH[k]));
+        if (s.el === story) lis.forEach((li, j) => li.classList.toggle('act', j === CH[k]));
       }
-      // 녹색약 시점: 문제 장면에서 서서히 켜지고 계속 유지
-      const sv = ease(clamp((p - .14) / .08)).toFixed(3);
-      mw.style.setProperty('--s', sv); vlabel.style.setProperty('--s', sv);
+      // 녹색약 시점: 문제 장면에서 서서히 켜지고 계속 유지. 버튼으로 바꾸면 그 값을 따름
+      const sv = ease(clamp((p - .14) / .08));
+      if (p < .14) manualS = null;
+      const shown = manualS ?? sv;
+      mw.style.setProperty('--s', shown.toFixed(3)); vlabel.style.setProperty('--s', sv.toFixed(3));
+      vbtns.forEach(b => b.classList.toggle('on', (+b.dataset.s === 1) === (shown > .5)));
     }
   });
 }
@@ -459,6 +557,48 @@ let ticking = false;
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; run(); }); } }, { passive: true });
 addEventListener('resize', () => { fit(); run(); });
 fit(); run();
+
+// 고정 장면 안쪽으로 가는 메뉴 링크: 해당 진행률 위치로 스크롤
+const at = (el, p) => el.offsetTop + (el.offsetHeight - document.documentElement.clientHeight) * p;
+const JUMP = { '#how': () => at(story, .4), '#next': () => at(document.getElementById('next'), .7),
+  '#download': () => document.documentElement.scrollHeight, '#top': () => 0 };
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const f = JUMP[a.getAttribute('href')]; if (!f) return;
+  e.preventDefault(); scrollTo({ top: f(), behavior: 'smooth' });
+}));
+
+// 첫 실행 미니 문항: 네 칸 중 다른 색 하나 고르기
+const quiz = [...document.querySelectorAll('#quiz button')], qmsg = document.getElementById('qmsg');
+const PAIRS = [['#86a35b', '#a0a85a'], ['#c08a62', '#a59a5c'], ['#9fb4c8', '#a9aee0'], ['#d8c79a', '#c8d09a']];
+let qi = 0, odd = 0;
+function newQ() {
+  const [base, diff] = PAIRS[qi++ % PAIRS.length]; odd = Math.floor(Math.random() * 4);
+  quiz.forEach((b, i) => { b.style.background = i === odd ? diff : base; b.classList.remove('ok', 'no'); });
+}
+quiz.forEach((b, i) => b.addEventListener('click', () => {
+  if (i === odd) { b.classList.add('ok'); qmsg.textContent = '맞아요! 다음 문항으로 넘어가요'; setTimeout(newQ, 900); }
+  else { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); qmsg.textContent = '어려운 조합으로 기록해요. 다시 골라 보세요'; }
+}));
+newQ();
+
+// 방식 비교 탭
+const pair = document.querySelectorAll('#pair i');
+const TAB = { orig: ['#86a35b', '#c08a62'], hue: ['#86a35b', '#6f8fc8'], bright: ['#a9c27c', '#7a5236'] };
+document.querySelectorAll('#tabs3 button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#tabs3 button').forEach(x => x.classList.toggle('on', x === b));
+  TAB[b.dataset.k].forEach((c, i) => pair[i].style.background = c);
+}));
+
+// 보정 강도 슬라이더: 나 학군 색을 원본(#c08a62)에서 보정색(#6f8fc8)까지 섞음
+const rng = document.getElementById('rng'), pb = document.getElementById('pb'), rngv = document.getElementById('rngv');
+const mix = (a, b, t) => '#' + [0, 2, 4].map(k => Math.round(parseInt(a.substr(k + 1, 2), 16) * (1 - t) + parseInt(b.substr(k + 1, 2), 16) * t).toString(16).padStart(2, '0')).join('');
+function onRng() { const t = rng.value / 100; pb.style.background = mix('#c08a62', '#6f8fc8', t); rngv.textContent = `보정 강도 ${rng.value}%`; }
+rng.addEventListener('input', onRng); onRng();
+
+// 스마트 글래스 크기 맞추기
+const gv = document.querySelector('.gl-view'), hs = document.querySelector('.hs');
+function gfit() { hs.style.setProperty('--gfit', Math.min(1, (gv.clientWidth - 40) / 520).toFixed(3)); }
+new ResizeObserver(gfit).observe(gv); gfit();
 </script>
 </body>
 </html>
